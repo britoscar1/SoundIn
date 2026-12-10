@@ -13,11 +13,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.soundin.ui.navigation.NavGraph
 import com.example.soundin.ui.screens.LoginScreen
 import com.example.soundin.ui.theme.SoundInTheme
+import com.example.soundin.viewModel.UserSessionViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,12 +27,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val navController = rememberNavController()
+            val sessionViewModel: UserSessionViewModel = viewModel()
             SoundInTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    NavGraph(navController)
+                    NavGraph(
+                        navController = navController,
+                        sessionViewModel = sessionViewModel
+                    )
                 }
             }
         }

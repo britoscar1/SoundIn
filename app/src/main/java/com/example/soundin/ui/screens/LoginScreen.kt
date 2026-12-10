@@ -1,5 +1,6 @@
 package com.example.soundin.ui.screens
 
+import android.R.attr.name
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -48,12 +49,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.soundin.R
 import com.example.soundin.viewModel.LoginViewModel
+import com.example.soundin.viewModel.UserSessionViewModel
 import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(
     onNavigateToRegister: () -> Unit,
     viewModel: LoginViewModel = viewModel(),
+    sessionViewModel: UserSessionViewModel,
     onLoginSuccess: () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -98,6 +101,7 @@ fun LoginScreen(
                             message = "Welcome to SoundIn.",
                             actionLabel = "Dismiss"
                         )
+                        sessionViewModel.login(name = "John Doe", email = email)
                         onLoginSuccess()
                     }
                     else {
